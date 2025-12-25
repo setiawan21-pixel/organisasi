@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMUBA - Angkatan Muda Banuwitan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+body{
+    background:#f2f2f2;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#fff;
+    padding:35px 20px;
+    border-bottom:3px solid #000;
+}
+.header-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+}
+.logo img{
+    width:75px;
+}
+header h1{
+    font-size:26px;
+    font-weight:700;
+}
+
+/* SECTION */
+section{
+    padding:45px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+.section-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* PROFIL */
+.profil{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+}
+
+/* STRUKTUR */
+.struktur{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 14px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+/* GALERI */
+.kategori{
+    margin:25px 0 10px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.slider{
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+    height:230px;
+    margin-bottom:10px;
+    background:#ddd;
+}
+
+.slides{
+    position:relative;
+    height:100%;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transform:scale(1.05);
+    transition:opacity .7s ease, transform .7s ease;
+}
+
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+    z-index:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* BAR NAMA FOTO */
+.caption{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:rgba(0,0,0,.6);
+    color:white;
+    padding:8px 12px;
+    font-size:14px;
+}
+
+/* DOT */
+.dots{
+    text-align:center;
+    margin-bottom:25px;
+}
+.dot{
+    height:8px;
+    width:8px;
+    background:#bbb;
+    border-radius:50%;
+    display:inline-block;
+    margin:0 4px;
+}
+.dot.active{
+    background:#000;
+}
+
+/* BUTTON */
+.nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.6);
+    color:white;
+    border:none;
+    font-size:22px;
+    padding:6px 12px;
+    cursor:pointer;
+    border-radius:6px;
+    z-index:2;
+}
+.prev{left:8px;}
+.next{right:8px;}
+
+/* FOOTER */
+footer{
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+footer a{
+    color:white;
+    font-weight:600;
+    text-decoration:none;
+}
+.qr-box{
+    margin:15px auto;
+    background:white;
+    padding:10px;
+    border-radius:12px;
+    width:160px;
+}
+.qr-box img{width:100%;}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-wrap">
+        <div class="logo">
+            <img src="logo1.jpg">
+        </div>
+        <h1>ANGKATAN MUDA BANUWITAN</h1>
+    </div>
+</header>
+
+<section>
+    <div class="section-title"><h2>Profil Organisasi</h2></div>
+    <div class="profil">
+        Angkatan Muda Banuwitan (AMUBA) merupakan wadah pemuda desa
+        untuk mempererat kebersamaan dan kepedulian sosial.
+    </div>
+</section>
+
+<section>
+    <div class="section-title"><h2>Struktur Pengurus</h2></div>
+    <div class="struktur">
+        <div class="card"><b>Ketua</b><br>Gendhis</div>
+        <div class="card"><b>Wakil Ketua</b><br>Amalia</div>
+        <div class="card"><b>Sekretaris</b><br>Angger<br>Diva M</div>
+        <div class="card"><b>Bendahara</b><br>Diva N<br>Raffi D</div>
+    </div>
+</section>
+
+<section>
+    <div class="section-title"><h2>Galeri Kegiatan</h2></div>
+
+    <div class="kategori">Dokumentasi Kegiatan</div>
+    <div class="slider">
+        <div class="slides" data-slider="kb">
+            <div class="slide active">
+                <img src="r2.jpg">
+                <div class="caption">Gotong Royong</div>
+            </div>
+            <div class="slide">
+                <img src="k1.jpg">
+                <div class="caption">Kebersamaan</div>
+            </div>
+            <div class="slide">
+                <img src="j1.jpg">
+                <div class="caption">Sosial</div>
+            </div>
+        </div>
+        <button class="nav prev" onclick="prev('kb')">‹</button>
+        <button class="nav next" onclick="next('kb')">›</button>
+    </div>
+    <div class="dots" id="dots-kb"></div>
+
+</section>
+
+<footer>
+    <p>📸 Instagram:
+        <a href="https://www.instagram.com/angmuba" target="_blank">@angmuba</a>
+    </p>
+
+    <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://www.instagram.com/angmuba">
+    </div>
+
+    <p style="margin-top:10px;">Banuwitan Rt.04, Baturetno, Banguntapan, Bantul</p>
+</footer>
+
+<script>
+const sliders={};
+
+function initSlider(id){
+    const box=document.querySelector(`[data-slider="${id}"]`);
+    const slides=box.querySelectorAll(".slide");
+    sliders[id]={index:0,slides};
+
+    const dotsBox=document.getElementById("dots-"+id);
+    dotsBox.innerHTML="";
+    slides.forEach((_,i)=>{
+        const d=document.createElement("span");
+        d.className="dot"+(i===0?" active":"");
+        dotsBox.appendChild(d);
+    });
+}
+
+function update(id){
+    const {slides,index}=sliders[id];
+    slides.forEach((s,i)=>s.classList.toggle("active",i===index));
+    document.querySelectorAll("#dots-"+id+" .dot")
+        .forEach((d,i)=>d.classList.toggle("active",i===index));
+}
+
+function next(id){
+    const s=sliders[id];
+    s.index=(s.index+1)%s.slides.length;
+    update(id);
+}
+function prev(id){
+    const s=sliders[id];
+    s.index=(s.index-1+s.slides.length)%s.slides.length;
+    update(id);
+}
+
+initSlider("kb");
+</script>
+
+</body>
+</html>
